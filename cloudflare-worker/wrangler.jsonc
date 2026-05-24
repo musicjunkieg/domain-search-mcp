@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "domain-search-mcp-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+
+  // Code Mode: Dynamic Worker Loader binding. The LLM-authored orchestration
+  // code runs in an isolated V8 sandbox loaded through this binding. Tool calls
+  // are dispatched back to this (host) Worker via Workers RPC, so the sandbox
+  // itself needs no network access (globalOutbound defaults to null).
+  "worker_loaders": [{ "binding": "LOADER" }],
+
+  // Shared availability/pricing cache. Create with:
+  //   npx wrangler kv namespace create DOMAIN_CACHE
+  // then paste the returned id below (and a preview_id for `wrangler dev`).
+  "kv_namespaces": [
+    {
+      "binding": "DOMAIN_CACHE",
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID",
+      "preview_id": "REPLACE_WITH_KV_PREVIEW_ID"
+    }
+  ],
+
+  // Non-secret configuration. Secrets (PORKBUN_API_KEY, NAMECHEAP_*,
+  // PRICING_API_TOKEN, QWEN_API_KEY, NEGATIVE_CACHE_TOKEN, GITHUB_TOKEN) must be
+  // set with `wrangler secret put <NAME>` or in .dev.vars for local dev.
+  "vars": {
+    "LOG_LEVEL": "info",
+    "OUTPUT_FORMAT": "json",
+    "CACHE_TTL_AVAILABILITY": "60",
+    "CACHE_TTL_PRICING": "3600",
+    "CACHE_TTL_SEDO": "3600",
+    "SEDO_FEED_ENABLED": "true",
+    "AFTERMARKET_NS_ENABLED": "true"
+  }
+}

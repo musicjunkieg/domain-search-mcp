@@ -1,0 +1,27 @@
+{
+  "name": "domain-search-mcp-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Remote, token-efficient (Code Mode) domain-availability MCP server hosted on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@cloudflare/codemode": "^0.3.7",
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "agents": "^0.13.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.202501.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.94.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

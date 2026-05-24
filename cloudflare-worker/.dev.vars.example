@@ -1,0 +1,26 @@
+# Local dev secrets for `wrangler dev`. Copy to `.dev.vars` and fill in.
+# In production, set these with `wrangler secret put <NAME>`.
+# The server works with NONE of these set (RDAP -> GoDaddy -> WHOIS).
+
+# --- Pricing backend (recommended for live pricing) ---
+# PRICING_API_BASE_URL=https://your-backend.example.com
+# PRICING_API_TOKEN=optional_bearer_token
+
+# --- Optional BYOK registrars (used only when PRICING_API_BASE_URL is unset) ---
+# PORKBUN_API_KEY=pk1_...
+# PORKBUN_API_SECRET=sk1_...
+# NAMECHEAP_API_KEY=...
+# NAMECHEAP_API_USER=...
+# NAMECHEAP_CLIENT_IP=...
+
+# --- AI suggestions (zero-config public VPS by default) ---
+# QWEN_INFERENCE_ENDPOINT=https://your-inference-host
+# QWEN_API_KEY=optional
+
+# --- Federated negative cache (powers expiring_domains) ---
+# NEGATIVE_CACHE_ENABLED=true
+# NEGATIVE_CACHE_URL=https://your-cache-backend.example.com
+# NEGATIVE_CACHE_TOKEN=optional_bearer_token
+
+# --- analyze_project GitHub repo scanning (raises rate limits) ---
+# GITHUB_TOKEN=ghp_...
