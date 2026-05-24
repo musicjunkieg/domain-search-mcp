@@ -213,7 +213,7 @@ export class PorkbunAdapter extends RegistrarAdapter {
       if (!parseResult.success) {
         logger.warn('Porkbun API response validation failed', {
           domain: `${domain}.${tld}`,
-          errors: parseResult.error.errors,
+          errors: parseResult.error.issues,
         });
         throw new RegistrarApiError(
           this.name,
@@ -264,7 +264,7 @@ export class PorkbunAdapter extends RegistrarAdapter {
         const parseResult = PorkbunPricingResponseSchema.safeParse(data);
         if (!parseResult.success) {
           logger.warn('Porkbun pricing API response validation failed', {
-            errors: parseResult.error.errors,
+            errors: parseResult.error.issues,
           });
           throw new RegistrarApiError(
             this.name,

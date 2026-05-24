@@ -70,12 +70,25 @@ const TOOLS: ToolRegistration[] = [
 function buildRawServer(): McpServer {
   const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
 
+  // The SDK's registerTool generics infer the callback arg type from the
+  // input schema; with a heterogeneous loop we register against a permissive
+  // signature. At runtime `tool.shape` is a real Zod raw shape, so the SDK
+  // still validates input and generates correct JSON Schema / Code Mode types.
+  const registerTool = server.registerTool.bind(server) as (
+    name: string,
+    config: { description: string; inputSchema: Record<string, unknown> },
+    cb: (args: unknown) => Promise<{
+      content: Array<{ type: 'text'; text: string }>;
+      isError?: boolean;
+    }>,
+  ) => void;
+
   for (const tool of TOOLS) {
-    server.registerTool(
+    registerTool(
       tool.def.name,
       {
         description: tool.def.description,
-        inputSchema: tool.shape as Parameters<McpServer['registerTool']>[1]['inputSchema'],
+        inputSchema: tool.shape,
       },
       async (args: unknown) => {
         const requestId = generateRequestId();
